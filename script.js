@@ -25,6 +25,7 @@ const featuredMovies = [
   "The Matrix",
   "The Matrix Reloaded",
   "The Matrix Revolutions",
+  "The Matrix Resurrections",
 ];
 
 Promise.all(
@@ -34,6 +35,7 @@ Promise.all(
   }),
 ).then((movies) => {
   featuredMovieData = movies;
+  currentMovies = movies;
   displayMovies(movies);
 });
 
@@ -41,25 +43,59 @@ const searchInput = document.getElementById("searchInput");
 const submitButton = document.getElementById("submitButton");
 const searchStatus = document.getElementById("searchStatus");
 const sortSelect = document.getElementById("sortSelect");
+const yearFilter = document.getElementById("yearFilter");
 const loadingSpinner = document.getElementById("loadingSpinner");
 
-sortSelect.addEventListener("change", () => {
-  const sortValue = sortSelect.value;
-  const sortedMovies = [...currentMovies];
-  if (sortValue === "az") {
-    sortedMovies.sort((a, b) => a.Title.localeCompare(b.Title));
-  }
-  if (sortValue === "za") {
-    sortedMovies.sort((a, b) => b.Title.localeCompare(a.Title));
-  }
-  if (sortValue === "newest") {
-    sortedMovies.sort((a, b) => Number(b.Year) - Number(a.Year));
-  }
-  if (sortValue === "oldest") {
-    sortedMovies.sort((a, b) => Number(a.Year) - Number(b.Year));
-  }
-  displayMovies(sortedMovies);
-});
+function updateMovieDisplay() {
+    let visibleMovies = [...currentMovies];
+
+    const filterValue = yearFilter.value;
+
+    if (filterValue === "before-2000") {
+        visibleMovies = visibleMovies.filter((movie) =>
+            Number(movie.Year) < 2000
+        );
+    } else if (filterValue === "2000s") {
+        visibleMovies = visibleMovies.filter((movie) => {
+            const year = Number(movie.Year);
+            return year >= 2000 && year < 2010;
+        });
+    } else if (filterValue === "2010s") {
+        visibleMovies = visibleMovies.filter((movie) => {
+            const year = Number(movie.Year);
+            return year >= 2010 && year < 2020;
+        });
+    } else if (filterValue === "2020s") {
+        visibleMovies = visibleMovies.filter((movie) =>
+            Number(movie.Year) >= 2020
+        );
+    }
+
+    const sortValue = sortSelect.value;
+
+    if (sortValue === "az") {
+        visibleMovies.sort((a, b) =>
+            a.Title.localeCompare(b.Title)
+        );
+    } else if (sortValue === "za") {
+        visibleMovies.sort((a, b) =>
+            b.Title.localeCompare(a.Title)
+        );
+    } else if (sortValue === "newest") {
+        visibleMovies.sort((a, b) =>
+            Number(b.Year) - Number(a.Year)
+        );
+    } else if (sortValue === "oldest") {
+        visibleMovies.sort((a, b) =>
+            Number(a.Year) - Number(b.Year)
+        );
+    }
+
+    displayMovies(visibleMovies);
+}
+
+sortSelect.addEventListener("change", updateMovieDisplay);
+yearFilter.addEventListener("change", updateMovieDisplay);
 
 submitButton.addEventListener("click", (event) => {
   event.preventDefault();
