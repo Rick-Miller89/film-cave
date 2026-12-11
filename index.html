@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Film Cave Movie Search</title>
+  </head>
+  <body>
+    <header>
+      <div class="hero__content">
+      <h1 class="hero__title">FILM CAVE</h1>
+      <h2 class="hero__subtitle">DISCOVER YOUR NEXT FAVORITE FILM</h2>
+      <form>
+        <input type="text" id="searchInput" placeholder="Search movies" />
+        <button id="submitButton" type="submit">Search</button>
+      </form>
+      </div>
+    </header>
+    <main>
+      <p id="searchStatus" class="movie__status">
+        Search for a movie to get started.
+      </p>
+      <div id="loadingSpinner" class="spinner"></div>
+    <div class="movie__controls">
+    <label for="sortSelect">Sort movies:</label>
+    <select id="sortSelect">
+        <option value="az">Title: A–Z</option>
+        <option value="za">Title: Z–A</option>
+        <option value="newest">Newest to oldest</option>
+        <option value="oldest">Oldest to newest</option>
+     </select>
+     </div>
+      <div id="movieResults" class="movie__results"></div>
+    </main>
+    <footer>
+     <p>FILM CAVE</p>
+     <p>Find your next great story.</p>
+     <p>© 2026 Film Cave</p>
+     <p>Movie data provided by OMDb API</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
